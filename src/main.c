@@ -1,6 +1,7 @@
 #include "../include/chlog.h"
 #include "../include/mem.h"
 #include <stdint.h>
+#include <stdlib.h>
 #include <string.h>
 
 uint16_t swap16(uint16_t x) { return (x << 8) | (x >> 8); }
@@ -28,4 +29,19 @@ int read_image(const char *img_path, Memory *memory) {
   return 1;
 }
 
-int main(int argc, const char *argv[]) {}
+int main(int argc, const char *argv[]) {
+  Memory *memory = malloc(sizeof(Memory));
+  memory->bytes = malloc(sizeof(uint16_t) * MEMORY_MAX);
+  if (argc < 2) {
+    printf("lc3 [image-file1] ...\n");
+    return 2;
+  }
+
+  for (int j = 1; j < argc; ++j) {
+    if (!read_image(argv[j], memory)) {
+    }
+  }
+
+  free(memory->bytes);
+  free(memory);
+}
