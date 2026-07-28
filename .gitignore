@@ -1,2 +1,4 @@
 /.xmake/windows/x64
 /compile_commands.json
+*.exe
+build
